@@ -1,0 +1,1237 @@
+
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Book an Instructor | Find Local Instructors, Teachers & Coaches</title>
+
+<meta name="description" content="Find local dance instructors, yoga teachers, fitness coaches, music teachers and performing arts instructors. Private lessons, workshops, schools, corporate events and celebrations.">
+
+<link rel="canonical" href="https://bookaninstructor.com/">
+
+<style>
+
+:root {
+    --green: #173d32;
+    --green-light: #267b60;
+    --mint: #b8dfc4;
+    --cream: #f7f7f0;
+    --white: #ffffff;
+    --text: #18332d;
+    --muted: #66756d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+.container {
+    max-width: 1280px;
+    margin: auto;
+    padding: 0 32px;
+}
+
+/* HEADER */
+
+.header {
+    background: white;
+    padding: 22px 0;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--green-light);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.button {
+    display: inline-block;
+    background: var(--green-light);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 15px 25px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.button:hover {
+    background: var(--green);
+}
+
+.button-outline {
+    border: 1px solid var(--green);
+    border-radius: 7px;
+    padding: 12px 20px;
+}
+
+/* HERO */
+
+.hero {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(16,48,38,.97) 0%,
+            rgba(16,48,38,.85) 45%,
+            rgba(16,48,38,.20) 100%
+        ),
+        url('/images/website/hero-homepage.webp')
+        center center / cover no-repeat;
+    color: white;
+    padding: 100px 0 85px;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green-light);
+    margin-bottom: 15px;
+}
+
+.hero .eyebrow {
+    color: var(--mint);
+}
+
+h1 {
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -3px;
+    margin: 20px 0;
+}
+
+h1 span {
+    color: var(--mint);
+}
+
+.hero-description {
+    font-size: 20px;
+    color: #e0ebe4;
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+/* SEARCH */
+
+.search-box {
+    background: white;
+    color: var(--text);
+    padding: 15px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+    max-width: 850px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.15);
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-bottom: 7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    border: 1px solid #d9e2dc;
+    background: white;
+    padding: 13px;
+    border-radius: 6px;
+    font: inherit;
+    color: var(--text);
+}
+
+.search-box .button {
+    min-height: 51px;
+}
+
+.trust-row {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #d6e6db;
+    margin-top: 25px;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 75px 0;
+}
+
+.section-white {
+    background: white;
+}
+
+.section-green {
+    background: #e8efe5;
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin: 10px 0 15px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 700px;
+    margin-bottom: 35px;
+}
+
+/* CATEGORIES */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.category-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e0e6df;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.09);
+}
+
+.category-card img {
+    aspect-ratio: 4 / 3;
+    background: #dce8df;
+}
+
+.category-content {
+    padding: 22px;
+}
+
+.category-content h3 {
+    font-size: 22px;
+    margin: 0 0 7px;
+}
+
+.category-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 15px;
+}
+
+.text-link {
+    color: var(--green-light);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* HOW IT WORKS */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin-top: 40px;
+}
+
+.step-number {
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.step h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.step p {
+    color: var(--muted);
+}
+
+/* BOOKING TYPES */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.experience-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e0e6df;
+}
+
+.experience-card img {
+    aspect-ratio: 3 / 2;
+    background: #dce8df;
+}
+
+.experience-content {
+    padding: 28px;
+}
+
+.experience-content h3 {
+    font-size: 26px;
+    margin: 0 0 10px;
+}
+
+.experience-content p {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+/* INSTRUCTOR RECRUITMENT */
+
+.instructor-section {
+    background: var(--green);
+    color: white;
+}
+
+.instructor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.instructor-grid img {
+    border-radius: 12px;
+    aspect-ratio: 8 / 5;
+}
+
+.instructor-grid .eyebrow {
+    color: var(--mint);
+}
+
+.instructor-grid p {
+    color: #d6e6db;
+    font-size: 17px;
+}
+
+.instructor-grid .button {
+    background: var(--mint);
+    color: var(--green);
+}
+
+/* FAQ */
+
+.faq {
+    max-width: 850px;
+}
+
+details {
+    border-bottom: 1px solid #dce4dc;
+    padding: 20px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+details p {
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+    background: #102e25;
+    color: white;
+    padding: 50px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+}
+
+footer p,
+footer a {
+    color: #c2d5c9;
+    font-size: 14px;
+}
+
+footer a {
+    display: block;
+    margin: 9px 0;
+}
+
+footer h4 {
+    margin: 0 0 15px;
+}
+
+.copyright {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff20;
+    font-size: 12px;
+    color: #a9c0b2;
+}
+
+/* ENQUIRY DIALOG */
+
+dialog {
+    width: min(92%, 560px);
+    border: none;
+    border-radius: 15px;
+    padding: 30px;
+    color: var(--text);
+    max-height: 90vh;
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: rgba(10,30,22,.75);
+}
+
+.dialog-close {
+    float: right;
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.enquiry-form {
+    display: grid;
+    gap: 15px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.preview-notice {
+    font-size: 12px;
+    background: #edf3ec;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+
+    nav {
+        gap: 14px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-box .button {
+        grid-column: 1 / -1;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .instructor-grid {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 0 20px;
+    }
+
+    .header {
+        padding: 15px 0;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    nav {
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding: 55px 0;
+        background-position: 65% center;
+    }
+
+    h1 {
+        font-size: 44px;
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 17px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 45px 0;
+    }
+
+    .category-grid {
+        gap: 12px;
+    }
+
+    .category-content {
+        padding: 15px;
+    }
+
+    .category-content h3 {
+        font-size: 18px;
+    }
+
+    .steps-grid,
+    .experience-grid,
+    .instructor-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-row {
+        gap: 12px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+    <div class="container navigation">
+
+        <a href="/" class="logo">
+            bookan<span>instructor.</span>
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="#categories">Explore</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#experiences">Experiences</a>
+            <a href="https://app.bookaninstructor.com/">
+                Sign in
+            </a>
+            <a href="#instructors" class="button-outline">
+                Become an instructor
+            </a>
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="container">
+
+        <div class="hero-content">
+
+            <div class="eyebrow">
+                Learn something. Experience something.
+            </div>
+
+            <h1>
+                Find the right instructor.<br>
+                <span>Make it happen.</span>
+            </h1>
+
+            <p class="hero-description">
+                Find local instructors, teachers and coaches
+                for private lessons, group classes, workshops
+                and unforgettable experiences.
+            </p>
+
+        </div>
+
+        <form class="search-box" id="searchForm">
+
+            <div class="field">
+                <label for="activity">
+                    WHAT ARE YOU LOOKING FOR?
+                </label>
+
+                <select id="activity" required>
+                    <option value="">Choose an activity</option>
+                    <option>Dance</option>
+                    <option>Yoga & Pilates</option>
+                    <option>Fitness</option>
+                    <option>Music</option>
+                    <option>Acting & Performing Arts</option>
+                    <option>Group Experiences</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="location">YOUR LOCATION</label>
+                <input
+                    id="location"
+                    type="text"
+                    placeholder="Enter your suburb or city"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="button">
+                Find an instructor →
+            </button>
+
+        </form>
+
+        <div class="trust-row">
+            <span>✓ Personalised requests</span>
+            <span>✓ Local instructors</span>
+            <span>✓ No obligation to enquire</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="section" id="categories">
+    <div class="container">
+
+        <div class="eyebrow">Explore your interests</div>
+
+        <h2>What would you like to do?</h2>
+
+        <p class="section-description">
+            Discover new skills, find your passion or bring
+            people together with the right instructor.
+        </p>
+
+        <div class="category-grid">
+
+            <a href="#enquiry"
+               data-service="Dance"
+               class="category-card">
+
+                <img src="/images/website/category-dance.webp"
+                     alt="Dance instructor teaching a group class"
+                     loading="lazy">
+
+                <div class="category-content">
+                    <h3>Dance</h3>
+                    <p>Private lessons, choreography and workshops.</p>
+                    <span class="text-link">Find a dance instructor →</span>
+                </div>
+            </a>
+
+            <a href="#enquiry"
+               data-service="Yoga & Pilates"
+               class="category-card">
+
+                <img src="/images/website/category-yoga.webp"
+                     alt="Yoga instructor guiding a student"
+                     loading="lazy">
+
+                <div class="category-content">
+                    <h3>Yoga & Pilates</h3>
+                    <p>Movement, mindfulness and wellbeing.</p>
+                    <span class="text-link">Find an instructor →</span>
+                </div>
+            </a>
+
+            <a href="#enquiry"
+               data-service="Fitness"
+               class="category-card">
+
+                <img src="/images/website/category-fitness.webp"
+                     alt="Personal fitness trainer coaching a client"
+                     loading="lazy">
+
+                <div class="category-content">
+                    <h3>Fitness</h3>
+                    <p>Personal training and group fitness sessions.</p>
+                    <span class="text-link">Find a fitness coach →</span>
+                </div>
+            </a>
+
+            <a href="#enquiry"
+               data-service="Music"
+               class="category-card">
+
+                <img src="/images/website/category-music.webp"
+                     alt="Music teacher giving a private lesson"
+                     loading="lazy">
+
+                <div class="category-content">
+                    <h3>Music</h3>
+                    <p>Instruments, singing and music tuition.</p>
+                    <span class="text-link">Find a music teacher →</span>
+                </div>
+            </a>
+
+            <a href="#enquiry"
+               data-service="Acting & Performing Arts"
+               class="category-card">
+
+                <img src="/images/website/category-performing-arts.webp"
+                     alt="Performing arts instructor leading a workshop"
+                     loading="lazy">
+
+                <div class="category-content">
+                    <h3>Performing Arts</h3>
+                    <p>Acting, theatre and creative development.</p>
+                    <span class="text-link">Find a teacher →</span>
+                </div>
+            </a>
+
+            <a href="#enquiry"
+               data-service="Group Experiences"
+               class="category-card">
+
+                <img src="/images/website/category-group-experiences.webp"
+                     alt="Group enjoying an instructor-led experience"
+                     loading="lazy">
+
+                <div class="category-content">
+                    <h3>Group Experiences</h3>
+                    <p>Bring people together and try something new.</p>
+                    <span class="text-link">Explore experiences →</span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section class="section section-green" id="how-it-works">
+    <div class="container">
+
+        <div class="eyebrow">Simple from start to finish</div>
+
+        <h2>Find your instructor in three steps.</h2>
+
+        <div class="steps-grid">
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Tell us what you need</h3>
+                <p>
+                    Choose your activity, location, preferred date
+                    and the type of experience you're looking for.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Connect with instructors</h3>
+                <p>
+                    Receive offers from suitable instructors
+                    based on your requirements.
+                </p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Make your booking</h3>
+                <p>
+                    Choose the instructor that's right for you
+                    and confirm your experience.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- BOOKING EXPERIENCES -->
+
+<section class="section section-white" id="experiences">
+    <div class="container">
+
+        <div class="eyebrow">More than private lessons</div>
+
+        <h2>An instructor for every occasion.</h2>
+
+        <p class="section-description">
+            Whether you're learning a new skill, planning an event
+            or looking for a specialist teacher, we can help you
+            find the right person.
+        </p>
+
+        <div class="experience-grid">
+
+            <article class="experience-card">
+
+                <img src="/images/website/private-lessons.webp"
+                     alt="Instructor teaching a private lesson"
+                     loading="lazy">
+
+                <div class="experience-content">
+                    <h3>Private Lessons</h3>
+                    <p>
+                        Personalised one-on-one lessons designed
+                        around your experience, interests and goals.
+                    </p>
+                    <a href="#enquiry"
+                       data-service="Private Lessons"
+                       class="button">
+                        Find an instructor →
+                    </a>
+                </div>
+            </article>
+
+            <article class="experience-card">
+
+                <img src="/images/website/private-events.webp"
+                     alt="Friends enjoying a private group workshop"
+                     loading="lazy">
+
+                <div class="experience-content">
+                    <h3>Parties & Celebrations</h3>
+                    <p>
+                        Hens parties, birthdays, wedding dance
+                        lessons and memorable group experiences.
+                    </p>
+                    <a href="#enquiry"
+                       data-service="Parties & Celebrations"
+                       class="button">
+                        Plan your experience →
+                    </a>
+                </div>
+            </article>
+
+            <article class="experience-card">
+
+                <img src="/images/website/corporate-workshops.webp"
+                     alt="Corporate team participating in a workshop"
+                     loading="lazy">
+
+                <div class="experience-content">
+                    <h3>Corporate & Team Building</h3>
+                    <p>
+                        Bring your team together with creative
+                        workshops, wellness sessions and
+                        instructor-led activities.
+                    </p>
+                    <a href="#enquiry"
+                       data-service="Corporate & Team Building"
+                       class="button">
+                        Explore corporate experiences →
+                    </a>
+                </div>
+            </article>
+
+            <article class="experience-card">
+
+                <img src="/images/website/schools-studios.webp"
+                     alt="Specialist instructor teaching students"
+                     loading="lazy">
+
+                <div class="experience-content">
+                    <h3>Schools & Studios</h3>
+                    <p>
+                        Find specialist teachers, relief instructors,
+                        guest choreographers and workshop leaders.
+                    </p>
+                    <a href="#enquiry"
+                       data-service="Schools & Studios"
+                       class="button">
+                        Find a specialist teacher →
+                    </a>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- INSTRUCTOR RECRUITMENT -->
+
+<section class="section instructor-section" id="instructors">
+    <div class="container instructor-grid">
+
+        <div>
+
+            <div class="eyebrow">Share your passion</div>
+
+            <h2>Are you an instructor?</h2>
+
+            <p>
+                Connect with new clients, discover teaching
+                opportunities and build your business doing
+                what you love.
+            </p>
+
+            <p>
+                From private lessons and workshops to schools,
+                studios and corporate events, Book an Instructor
+                helps bring instructors and clients together.
+            </p>
+
+            <a href="https://app.bookaninstructor.com/"
+               class="button">
+                Become an instructor →
+            </a>
+
+        </div>
+
+        <img src="/images/website/become-an-instructor.webp"
+             alt="Professional instructor working with students"
+             loading="lazy">
+
+    </div>
+</section>
+
+<!-- FAQ -->
+
+<section class="section section-white">
+    <div class="container faq">
+
+        <div class="eyebrow">Frequently asked questions</div>
+
+        <h2>Good to know.</h2>
+
+        <details>
+            <summary>How do I find an instructor?</summary>
+            <p>
+                Tell us what activity you're interested in,
+                your location and your requirements.
+                Your request can then be matched with
+                suitable instructors.
+            </p>
+        </details>
+
+        <details>
+            <summary>Can I book an instructor for a private event?</summary>
+            <p>
+                Yes. You can request instructors for birthdays,
+                hens parties, weddings, corporate events
+                and private group experiences.
+            </p>
+        </details>
+
+        <details>
+            <summary>How much does an instructor cost?</summary>
+            <p>
+                Pricing depends on the activity, duration,
+                location, instructor experience and number
+                of participants. Include your budget when
+                submitting your request.
+            </p>
+        </details>
+
+        <details>
+            <summary>Can schools and businesses book instructors?</summary>
+            <p>
+                Schools, studios and businesses can request
+                specialist instructors for workshops,
+                programmes and group activities.
+            </p>
+        </details>
+
+        <details>
+            <summary>How do I become an instructor?</summary>
+            <p>
+                Visit our instructor platform to begin
+                your application and learn more about
+                teaching opportunities.
+            </p>
+        </details>
+
+    </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <div class="logo">
+                    bookan<span>instructor.</span>
+                </div>
+                <p>
+                    Connecting people through learning,
+                    movement and experiences.
+                </p>
+                <p>Brisbane, Australia</p>
+            </div>
+
+            <div>
+                <h4>Find an instructor</h4>
+                <a href="#categories">Explore activities</a>
+                <a href="#experiences">Private experiences</a>
+                <a href="#how-it-works">How it works</a>
+            </div>
+
+            <div>
+                <h4>Book an Instructor</h4>
+                <a href="#instructors">Become an instructor</a>
+                <a href="https://app.bookaninstructor.com/">Sign in</a>
+                <a href="mailto:info@bookaninstructor.com">Contact us</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            &copy; <span id="year"></span> Book an Instructor.
+            All rights reserved.
+        </div>
+
+    </div>
+</footer>
+
+<!-- ENQUIRY FORM — PREVIEW ONLY -->
+
+<dialog id="enquiry">
+
+    <button type="button"
+            class="dialog-close"
+            id="closeDialog"
+            aria-label="Close enquiry">
+        ×
+    </button>
+
+    <h2>Find your instructor.</h2>
+
+    <p>Tell us a little about what you're looking for.</p>
+
+    <form id="enquiryForm" class="enquiry-form">
+
+        <div class="field">
+            <label for="requestActivity">Activity or service</label>
+            <input id="requestActivity" required maxlength="100">
+        </div>
+
+        <div class="field">
+            <label for="requestLocation">Location</label>
+            <input id="requestLocation" required maxlength="100">
+        </div>
+
+        <div class="form-row">
+
+            <div class="field">
+                <label for="requestDate">Preferred date</label>
+                <input id="requestDate" type="date">
+            </div>
+
+            <div class="field">
+                <label for="participants">Participants</label>
+                <input id="participants"
+                       type="number"
+                       min="1"
+                       max="10000"
+                       value="1"
+                       required>
+            </div>
+
+        </div>
+
+        <div class="field">
+            <label for="requestDetails">Tell us more</label>
+            <textarea id="requestDetails"
+                      rows="4"
+                      maxlength="2000"
+                      placeholder="Your requirements, experience level and budget">
+            </textarea>
+        </div>
+
+        <div class="field">
+            <label for="customerName">Your name</label>
+            <input id="customerName"
+                   autocomplete="name"
+                   maxlength="100"
+                   required>
+        </div>
+
+        <div class="field">
+            <label for="customerEmail">Email address</label>
+            <input id="customerEmail"
+                   type="email"
+                   autocomplete="email"
+                   maxlength="254"
+                   required>
+        </div>
+
+        <div class="preview-notice">
+            This is a website preview. No information is
+            submitted or stored. Live enquiries will require
+            email verification and server-side anti-bot protection.
+        </div>
+
+        <button class="button" type="submit">
+            Preview my request →
+        </button>
+
+    </form>
+
+    <div id="confirmation" hidden aria-live="polite">
+        <h3>Enquiry preview complete.</h3>
+        <p>
+            In the live version, your email would be verified
+            before your request is reviewed.
+        </p>
+        <button type="button" class="button" id="finishPreview">
+            Return to homepage
+        </button>
+    </div>
+
+</dialog>
+
+<script>
+
+const dialog = document.getElementById('enquiry');
+const enquiryForm = document.getElementById('enquiryForm');
+const confirmation = document.getElementById('confirmation');
+
+function openEnquiry(service, location = '') {
+
+    enquiryForm.hidden = false;
+    confirmation.hidden = true;
+
+    document.getElementById('requestActivity').value = service;
+    document.getElementById('requestLocation').value = location;
+
+    dialog.showModal();
+}
+
+document.getElementById('searchForm')
+    .addEventListener('submit', function(event) {
+
+        event.preventDefault();
+
+        openEnquiry(
+            document.getElementById('activity').value,
+            document.getElementById('location').value
+        );
+    });
+
+document.querySelectorAll('[data-service]')
+    .forEach(function(element) {
+
+        element.addEventListener('click', function(event) {
+
+            event.preventDefault();
+
+            openEnquiry(
+                element.dataset.service,
+                document.getElementById('location').value
+            );
+        });
+    });
+
+document.getElementById('closeDialog')
+    .addEventListener('click', () => dialog.close());
+
+document.getElementById('finishPreview')
+    .addEventListener('click', () => dialog.close());
+
+enquiryForm.addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    // Preview only. No network request or data storage.
+    enquiryForm.hidden = true;
+    confirmation.hidden = false;
+});
+
+document.getElementById('year').textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
