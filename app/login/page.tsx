@@ -8,14 +8,15 @@ import { supabase } from "../../lib/supabase";
 
 function pathAfterLogin(role: string | null, next: string) {
   if (role === "admin") return "/admin";
-  if (role) return next;
+  if (role) return next === "/" ? (role === "instructor" ? "/instructor-signup" : "/client-profile") : next;
   return `/onboarding?next=${encodeURIComponent(next)}`;
 }
 
 function LoginContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/";
+  const requestedNext = searchParams.get("next") || "/";
+  const next = requestedNext.startsWith("/") && !requestedNext.startsWith("//") && !requestedNext.includes("\\") ? requestedNext : "/";
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "loading" | "sent" | "error">("idle");
   const [message, setMessage] = useState("");
