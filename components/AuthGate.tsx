@@ -25,25 +25,25 @@ export default function AuthGate({ children }: AuthGateProps) {
       setLoading(false);
 
       if (!data.session) {
-        router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+        router.replace(`/login?next=${encodeURIComponent(pathname + window.location.search)}`);
         return;
       }
 
       getOrCreateProfile(data.session)
         .then((profile) => {
           if (!profile.role) {
-            router.replace(`/onboarding?next=${encodeURIComponent(pathname)}`);
+            router.replace(`/onboarding?next=${encodeURIComponent(pathname + window.location.search)}`);
           }
         })
         .catch(() => {
-          router.replace(`/onboarding?next=${encodeURIComponent(pathname)}`);
+          router.replace(`/onboarding?next=${encodeURIComponent(pathname + window.location.search)}`);
         });
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
       setSession(nextSession);
       if (!nextSession) {
-        router.replace(`/login?next=${encodeURIComponent(pathname)}`);
+        router.replace(`/login?next=${encodeURIComponent(pathname + window.location.search)}`);
       }
     });
 
