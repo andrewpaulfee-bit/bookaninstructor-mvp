@@ -54,22 +54,14 @@ export default function Home() {
 
       <section className="hero">
         <div className="heroText">
-          <h1>Find your perfect instructor today!</h1>
+          <h1>Find the right instructor.</h1>
           <p>
             An online community connecting clients with a diverse array of
             instructors, trainers, coaches, guides, and teachers.
           </p>
         </div>
 
-        <div className="heroImages">
-          <div className="dots dotsTop" />
-          <div className="dots dotsBottom" />
-
-          <img src="/hero-small-1.png" className="smallLeft" />
-          <img src="/hero-main.png" className="mainPhoto" />
-          <img src="/hero-small-2.png" className="smallRight" />
-        </div>
-      </section>
+        </section>
 
       <form className="searchBar" onSubmit={onSubmit}>
         <select
@@ -108,7 +100,7 @@ export default function Home() {
         </button>
       </form>
       {locationStatus && <p className="searchStatus">{locationStatus}</p>}
-      <Footer />
+      <section className="journeySection"><h2>Learn something. Experience something.</h2><div className="journeyGrid"><a className="journeyCard" href="/site-preview/lessons.html"><img src="/category-instructors.webp" alt="" /><div><h3>Lessons</h3><p>Learn a new skill or develop your technique.</p><span className="btn">Explore lessons →</span></div></a><a className="journeyCard" href="/site-preview/experiences.html"><img src="/hero-group-experiences.webp" alt="" /><div><h3>Experiences</h3><p>Bring people together for something memorable.</p><span className="btn">Explore experiences →</span></div></a></div></section><Footer />
     </main>
   );
 }
