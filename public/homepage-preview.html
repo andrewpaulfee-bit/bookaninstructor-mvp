@@ -966,16 +966,7 @@ const dialog = document.getElementById('enquiry');
 const enquiryForm = document.getElementById('enquiryForm');
 const confirmation = document.getElementById('confirmation');
 
-function openEnquiry(service, location = '') {
-
-    enquiryForm.hidden = false;
-    confirmation.hidden = true;
-
-    document.getElementById('requestActivity').value = service;
-    document.getElementById('requestLocation').value = location;
-
-    dialog.showModal();
-}
+function openEnquiry(service, location = '') { window.location.href = '/instructors?' + new URLSearchParams({style:service,location}).toString(); }
 
 document.getElementById('searchForm')
     .addEventListener('submit', function(event) {
