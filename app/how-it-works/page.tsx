@@ -1,85 +1,10 @@
 import Footer from "../../components/Footer";
 import Nav from "../../components/Nav";
-
-const steps = [
-  {
-    number: "1",
-    title: "Tell us what you need",
-    body:
-      "Tell us what you need, including style, class level, location, budget, frequency, and any important details. Your request is reviewed by BookAnInstructor before it is released to approved instructors.",
-    image: "/how-step-1.jpeg",
-    align: "imageLeft",
-  },
-  {
-    number: "2",
-    title: "Approved Instructors Submit Offers",
-    body:
-      "Once your job is approved, suitable instructors can reply with their availability, proposed fee, and message. All communication stays inside the BookAnInstructor message system.",
-    image: "/how-step-2.jpeg",
-    align: "imageRight",
-  },
-  {
-    number: "3",
-    title: "Select Your Instructor",
-    body:
-      "Review instructor replies, message them through the platform, choose the best fit, and complete the booking payment when prompted. Your booking is then confirmed in the system.",
-    image: "/how-step-3.jpeg",
-    align: "imageLeft",
-  },
-  {
-    number: "4",
-    title: "Complete the Class and Leave Reviews",
-    body:
-      "After the class, the instructor marks the session complete. The client and instructor are then invited to review each other, helping keep the marketplace trusted and transparent.",
-    image: "/how-step-4.jpeg",
-    align: "imageRight",
-  },
+import styles from "./how.module.css";
+const steps=[
+["Tell us what you need","Choose your activity, location, budget and preferred dates. Submit a request for review.","/hero-arts.webp"],
+["Receive instructor offers","Approved instructors can respond with their availability and proposed fee. Discuss the details through platform messaging.","/category-instructors.webp"],
+["Choose your instructor","Compare offers and select the right fit. Follow the booking confirmation steps when prompted.","/hero-music.webp"],
+["Enjoy your experience","Complete your lesson or group activity and share feedback afterwards.","/hero-group-experiences.webp"]
 ];
-
-export default function HowItWorks() {
-  return (
-    <main className="container">
-      <Nav />
-
-      <section className="howHero">
-        <h1>Finding your perfect instructor is simple.</h1>
-        <p>
-          BookAnInstructor keeps the process clear: reviewed job posts, approved
-          instructors, in-platform messaging, secure booking steps, and reviews
-          after completion.
-        </p>
-      </section>
-
-      <section className="howSteps">
-        {steps.map((step) => (
-          <article className={`howStep ${step.align}`} key={step.number}>
-            <div className="howStepVisual"><div className="howNumber">Step {step.number}</div></div>
-
-            <div className="howStepText">
-              <h2>{step.title}</h2>
-              <p>{step.body}</p>
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <section className="howCta">
-        <h2>Ready to find an instructor?</h2>
-        <p>
-          Post a request and our review process will make sure it is ready before
-          approved instructors respond.
-        </p>
-        <div className="buttonRow">
-          <a className="btn" href="/post-job">
-            Request an instructor
-          </a>
-          <a className="secondaryButton" href="/instructors">
-            Find Instructors
-          </a>
-        </div>
-      </section>
-
-      <Footer />
-    </main>
-  );
-}
+export default function HowItWorks(){return <main className={styles.page}><Nav/><section className={styles.hero}><div><p className={styles.kicker}>HOW IT WORKS</p><h1>Learn something.<br/>Experience something.</h1><p>Connect with instructors, coaches and teachers for everyday lessons and memorable group experiences.</p><a className={styles.button} href="#customers">Find your instructor</a></div></section><div className={styles.wrap}><section id="customers"><p className={styles.kicker}>FOR CUSTOMERS</p><h2>Four simple steps.</h2><p>From your first request to your next experience.</p><div className={styles.grid}>{steps.map(([title,body,img],i)=><article className={styles.card} key={title}><img src={img} alt=""/><div><span className={styles.number}>0{i+1}</span><h3>{title}</h3><p>{body}</p></div></article>)}</div><div className={styles.actions}><a className={styles.button} href="/post-job">Request an instructor</a><a className={styles.outline} href="/instructors">Browse instructors</a></div></section><section className={styles.split}><img src="/become-an-instructor.webp" alt="Instructor leading a class"/><div><p className={styles.kicker}>FOR INSTRUCTORS</p><h2>Share what you love.</h2><p>Connect with people looking for your skills, from private lessons to group experiences.</p><ol><li>Create your account and instructor profile.</li><li>Submit your profile for review.</li><li>Respond to suitable requests with your availability and fee.</li><li>Manage your confirmed bookings and feedback.</li></ol><a className={styles.button} href="/instructor-signup">Become an instructor</a></div></section><section className={styles.end}><h2>What would you like to do?</h2><div className={styles.actions}><a className={styles.button} href="/site-preview/lessons.html">Explore lessons</a><a className={styles.outline} href="/site-preview/experiences.html">Explore experiences</a></div></section></div><Footer/></main>}
