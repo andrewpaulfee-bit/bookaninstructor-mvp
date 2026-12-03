@@ -1,0 +1,571 @@
+<!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,follow"><title>Sports &amp; Swimming | Book an Instructor</title><meta name="description" content="Explore sports &amp; swimming lessons for beginners and experienced learners. Choose your preferred skill, location and lesson format."><style>
+
+:root {
+    --green: #173d32;
+    --green-light: #267b60;
+    --mint: #b8dfc4;
+    --cream: #f7f7f0;
+    --white: #ffffff;
+    --text: #18332d;
+    --muted: #66756d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+.container {
+    max-width: 1280px;
+    margin: auto;
+    padding: 0 32px;
+}
+
+/* HEADER */
+
+.header {
+    background: white;
+    padding: 22px 0;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: var(--green-light);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.button {
+    display: inline-block;
+    background: var(--green-light);
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 15px 25px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.button:hover {
+    background: var(--green);
+}
+
+.button-outline {
+    border: 1px solid var(--green);
+    border-radius: 7px;
+    padding: 12px 20px;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #173d32;
+    color: white;
+    padding: 100px 0 85px;
+}
+.hero-slide { position:absolute; inset:0; z-index:-2; background-size:cover; background-position:65% center; opacity:0; transition:opacity 1.2s ease; }
+.hero-slide.active { opacity:1; }
+.hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(16,48,38,.94),rgba(16,48,38,.75) 45%,rgba(16,48,38,.25)); pointer-events:none; }
+.hero-pause { margin-top:18px; background:#173d32; color:white; border:1px solid #ffffff88; border-radius:5px; padding:6px 12px; cursor:pointer; }
+@media(prefers-reduced-motion:reduce){ .hero-slide { transition:none; } }
+
+.hero-content {
+    max-width: 800px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--green-light);
+    margin-bottom: 15px;
+}
+
+.hero .eyebrow {
+    color: var(--mint);
+}
+
+h1 {
+    font-size: clamp(44px, 6vw, 76px);
+    line-height: 1.04;
+    letter-spacing: -3px;
+    margin: 20px 0;
+}
+
+h1 span {
+    color: var(--mint);
+}
+
+.hero-description {
+    font-size: 20px;
+    color: #e0ebe4;
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+/* SEARCH */
+
+.search-box {
+    background: white;
+    color: var(--text);
+    padding: 15px;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+    max-width: 850px;
+    box-shadow: 0 10px 35px rgba(0,0,0,.15);
+}
+
+.field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    margin-bottom: 7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    border: 1px solid #d9e2dc;
+    background: white;
+    padding: 13px;
+    border-radius: 6px;
+    font: inherit;
+    color: var(--text);
+}
+
+.search-box .button {
+    min-height: 51px;
+}
+
+.trust-row {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #d6e6db;
+    margin-top: 25px;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 75px 0;
+}
+
+.section-white {
+    background: white;
+}
+
+.section-green {
+    background: #e8efe5;
+}
+
+h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin: 10px 0 15px;
+}
+
+.section-description {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 700px;
+    margin-bottom: 35px;
+}
+
+/* CATEGORIES */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.category-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e0e6df;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.09);
+}
+
+.category-card img {
+    aspect-ratio: 4 / 3;
+    background: #dce8df;
+}
+
+.category-content {
+    padding: 22px;
+}
+
+.category-content h3 {
+    font-size: 22px;
+    margin: 0 0 7px;
+}
+
+.category-content p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 15px;
+}
+
+.text-link {
+    color: var(--green-light);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* HOW IT WORKS */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    margin-top: 40px;
+}
+
+.step-number {
+    background: var(--green);
+    color: white;
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.step h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.step p {
+    color: var(--muted);
+}
+
+/* BOOKING TYPES */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.experience-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e0e6df;
+}
+
+.experience-card img {
+    aspect-ratio: 3 / 2;
+    background: #dce8df;
+}
+
+.experience-content {
+    padding: 28px;
+}
+
+.experience-content h3 {
+    font-size: 26px;
+    margin: 0 0 10px;
+}
+
+.experience-content p {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+/* INSTRUCTOR RECRUITMENT */
+
+.instructor-section {
+    background: var(--green);
+    color: white;
+}
+
+.instructor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.instructor-grid img {
+    border-radius: 12px;
+    aspect-ratio: 8 / 5;
+}
+
+.instructor-grid .eyebrow {
+    color: var(--mint);
+}
+
+.instructor-grid p {
+    color: #d6e6db;
+    font-size: 17px;
+}
+
+.instructor-grid .button {
+    background: var(--mint);
+    color: var(--green);
+}
+
+/* FAQ */
+
+.faq {
+    max-width: 850px;
+}
+
+details {
+    border-bottom: 1px solid #dce4dc;
+    padding: 20px 0;
+}
+
+summary {
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+details p {
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+footer {
+    background: #102e25;
+    color: white;
+    padding: 50px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+}
+
+footer p,
+footer a {
+    color: #c2d5c9;
+    font-size: 14px;
+}
+
+footer a {
+    display: block;
+    margin: 9px 0;
+}
+
+footer h4 {
+    margin: 0 0 15px;
+}
+
+.copyright {
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff20;
+    font-size: 12px;
+    color: #a9c0b2;
+}
+
+/* ENQUIRY DIALOG */
+
+dialog {
+    width: min(92%, 560px);
+    border: none;
+    border-radius: 15px;
+    padding: 30px;
+    color: var(--text);
+    max-height: 90vh;
+    overflow: auto;
+}
+
+dialog::backdrop {
+    background: rgba(10,30,22,.75);
+}
+
+.dialog-close {
+    float: right;
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.enquiry-form {
+    display: grid;
+    gap: 15px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.preview-notice {
+    font-size: 12px;
+    background: #edf3ec;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+
+    nav {
+        gap: 14px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .search-box .button {
+        grid-column: 1 / -1;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .instructor-grid {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 0 20px;
+    }
+
+    .header {
+        padding: 15px 0;
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    nav {
+        font-size: 12px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        padding: 55px 0;
+        background-position: 65% center;
+    }
+
+    h1 {
+        font-size: 44px;
+        letter-spacing: -2px;
+    }
+
+    .hero-description {
+        font-size: 17px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 45px 0;
+    }
+
+    .category-grid {
+        gap: 12px;
+    }
+
+    .category-content {
+        padding: 15px;
+    }
+
+    .category-content h3 {
+        font-size: 18px;
+    }
+
+    .steps-grid,
+    .experience-grid,
+    .instructor-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .trust-row {
+        gap: 12px;
+    }
+}
+
+</style><style>.detail-hero{background-size:cover;background-position:center;padding:80px 0;color:white}.detail-hero p{max-width:680px;font-size:19px}.service-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}.service-list a{display:block;background:white;border:1px solid #dce4dc;border-radius:8px;padding:20px;font-weight:bold}.service-list a:hover{border-color:#267b60}.crumb{font-size:14px;margin-bottom:24px}</style></head><body><header class="header"><div class="container navigation"><a href="/homepage-preview.html" class="logo">bookan<span>instructor.</span></a><nav aria-label="Main navigation"><a href="/site-preview/lessons.html">Lessons</a><a href="/site-preview/experiences.html">Experiences</a><a href="/homepage-preview.html#how-it-works">How it works</a><a href="/">Sign in</a><a href="/homepage-preview.html#instructors" class="button-outline">Become an instructor</a></nav></div></header><main><section class="detail-hero" style="background-image:linear-gradient(90deg,#103026ed,#10302655),url('/hero-sports.webp')"><div class="container"><div class="crumb"><a href="/homepage-preview.html">Home</a> / <a href="/site-preview/lessons.html">Lessons</a> / Sports &amp; Swimming</div><h1>Sports &amp; Swimming</h1><p>Explore sports &amp; swimming lessons for beginners and experienced learners. Choose your preferred skill, location and lesson format.</p></div></section><section class="section"><div class="container"><h2>What would you like to learn?</h2><div class="service-list"><a href="/homepage-preview.html?service=Sports%20%26%20Swimming%20%E2%80%93%20Swimming&journey=lessons#enquiry">Swimming →</a><a href="/homepage-preview.html?service=Sports%20%26%20Swimming%20%E2%80%93%20Tennis&journey=lessons#enquiry">Tennis →</a><a href="/homepage-preview.html?service=Sports%20%26%20Swimming%20%E2%80%93%20Golf&journey=lessons#enquiry">Golf →</a><a href="/homepage-preview.html?service=Sports%20%26%20Swimming%20%E2%80%93%20Basketball&journey=lessons#enquiry">Basketball →</a><a href="/homepage-preview.html?service=Sports%20%26%20Swimming%20%E2%80%93%20Football&journey=lessons#enquiry">Football →</a><a href="/homepage-preview.html?service=Sports%20%26%20Swimming%20%E2%80%93%20Cricket&journey=lessons#enquiry">Cricket →</a><a href="/homepage-preview.html?service=Sports%20%26%20Swimming%20%E2%80%93%20Gymnastics&journey=lessons#enquiry">Gymnastics →</a></div></div></section><section class="section section-green"><div class="container"><h2>Lessons that suit you</h2><p>Request private, group, recurring or online lessons. Tell us your experience level and goals.</p><a class="button" href="/homepage-preview.html?service=Sports%20%26%20Swimming&journey=lessons#enquiry">Request an instructor →</a></div></section><section class="section"><div class="container faq"><h2>Frequently asked questions</h2><details><summary>How much does it cost?</summary><p>Pricing depends on the instructor, duration, location and number of participants.</p></details><details><summary>Can I request a specific date?</summary><p>Yes, include your preferred date and location in your request. Availability is subject to confirmation.</p></details><details><summary>Can beginners request lessons?</summary><p>Yes, tell us your experience level and what you would like to achieve.</p></details></div></section></main><footer><div class="container"><a href="/homepage-preview.html">Book an Instructor · Home</a><a href="/site-preview/lessons.html">Lessons</a><a href="/site-preview/experiences.html">Experiences</a><p>Website preview — enquiries are not submitted.</p></div></footer></body></html>
