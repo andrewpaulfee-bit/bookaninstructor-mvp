@@ -615,7 +615,7 @@ dialog::backdrop {
 <!-- HERO -->
 
 <section class="hero">
-    <div class="hero-slide active" style="background-image:url(/images/website/hero-dance.webp)" aria-hidden="true"></div>
+    <div class="hero-slide active" style="background-image:url(/hero-dance.webp)" aria-hidden="true"></div>
     <div class="hero-slide" aria-hidden="true"></div>
     <div class="container">
 
@@ -1239,7 +1239,7 @@ document.getElementById('year').textContent =
  const layers = [...document.querySelectorAll('.hero-slide')];
  const control = document.querySelector('.hero-pause');
  const names = ['dance','yoga','fitness','arts','music','sports','tutoring','group-experiences'];
- const paths = names.map(n => '/images/website/hero-' + n + '.webp');
+ const paths = names.map(n => '/hero-' + n + '.webp');
  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
  let available = [], index = 0, active = 0, timer;
  function stop(){clearInterval(timer);timer=undefined;control.textContent='Play slideshow';}
