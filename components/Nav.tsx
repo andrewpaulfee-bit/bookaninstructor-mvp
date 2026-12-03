@@ -59,7 +59,7 @@ export default function Nav() {
 
   async function signOut() {
     await supabase.auth.signOut();
-    window.location.href = "https://bookaninstructor.com/";
+    window.location.href = "/";
   }
 
   function toggleMenu(menu: Exclude<OpenMenu, null>) {
@@ -75,8 +75,8 @@ export default function Nav() {
       <div className="navMenu">
         <Link href="/site-preview/lessons.html">Lessons</Link>
         <Link href="/site-preview/experiences.html">Experiences</Link>
-        <Link href="/how-it-works">How it Works</Link>
-        <div className="navGroup" onMouseLeave={() => setOpenMenu(null)}>
+        <Link href="/how-it-works">How it works</Link>
+        {session && <div className="navGroup" onMouseLeave={() => setOpenMenu(null)}>
           <button
             aria-expanded={openMenu === "account"}
             aria-haspopup="menu"
@@ -141,15 +141,15 @@ export default function Nav() {
             <Link href="/privacy" onClick={() => setOpenMenu(null)}>Privacy</Link>
           </div>
           )}
-        </div>
+        </div>}
         {session ? (
           <button className="navButton" type="button" onClick={signOut}>
             Sign out
           </button>
         ) : (
-          <Link href="/login">Log In</Link>
+          <Link href="/login">Sign in</Link>
         )}
-        <Link className="navPostButton" href="/post-job">Post a Job</Link>
+        <Link className="navPostButton" href="/instructor-signup">{session && role === "instructor" ? "My instructor profile" : "Become an instructor"}</Link>
       </div>
     </div>
   );
