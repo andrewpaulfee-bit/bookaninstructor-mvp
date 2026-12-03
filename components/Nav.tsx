@@ -69,10 +69,12 @@ export default function Nav() {
   return (
     <div className="nav" ref={navRef}>
       <Link className="navLogo" href="/" aria-label="BookAnInstructor home">
-        <img src="/logo-mark.png" alt="BookAnInstructor" />
+        bookan<span>instructor.</span>
       </Link>
 
       <div className="navMenu">
+        <Link href="/site-preview/lessons.html">Lessons</Link>
+        <Link href="/site-preview/experiences.html">Experiences</Link>
         <Link href="/how-it-works">How it Works</Link>
         <div className="navGroup" onMouseLeave={() => setOpenMenu(null)}>
           <button
