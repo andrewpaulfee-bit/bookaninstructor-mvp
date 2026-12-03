@@ -76,7 +76,7 @@ export default function Nav() {
         <Link href="/site-preview/lessons.html">Lessons</Link>
         <Link href="/site-preview/experiences.html">Experiences</Link>
         <Link href="/how-it-works">How it works</Link>
-        {session && <div className="navGroup" onMouseLeave={() => setOpenMenu(null)}>
+        {session && <><div className="navGroup" onMouseLeave={() => setOpenMenu(null)}>
           <button
             aria-expanded={openMenu === "account"}
             aria-haspopup="menu"
@@ -141,7 +141,7 @@ export default function Nav() {
             <Link href="/privacy" onClick={() => setOpenMenu(null)}>Privacy</Link>
           </div>
           )}
-        </div>}
+        </div></>}
         {session ? (
           <button className="navButton" type="button" onClick={signOut}>
             Sign out
