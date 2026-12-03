@@ -4,7 +4,7 @@ import Nav from "../../components/Nav";
 const steps = [
   {
     number: "1",
-    title: "Post a Job for an Instructor",
+    title: "Tell us what you need",
     body:
       "Tell us what you need, including style, class level, location, budget, frequency, and any important details. Your request is reviewed by BookAnInstructor before it is released to approved instructors.",
     image: "/how-step-1.jpeg",
@@ -53,9 +53,7 @@ export default function HowItWorks() {
       <section className="howSteps">
         {steps.map((step) => (
           <article className={`howStep ${step.align}`} key={step.number}>
-            <div className="howStepVisual">
-              <img alt="" src={step.image} />
-            </div>
+            <div className="howStepVisual"><div className="howNumber">Step {step.number}</div></div>
 
             <div className="howStepText">
               <h2>{step.title}</h2>
@@ -73,7 +71,7 @@ export default function HowItWorks() {
         </p>
         <div className="buttonRow">
           <a className="btn" href="/post-job">
-            Post a Job
+            Request an instructor
           </a>
           <a className="secondaryButton" href="/instructors">
             Find Instructors
