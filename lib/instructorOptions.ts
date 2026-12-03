@@ -1,4 +1,8 @@
 export const instructorCategories = [
+  "Bus",
+  "Truck",
+  "Flight",
+  "Car",
   "Acro",
   "Ballet",
   "Ballroom",
