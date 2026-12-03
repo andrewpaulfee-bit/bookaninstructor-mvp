@@ -4,13 +4,13 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Nav from "../../components/Nav";
 import { firstNameOnly } from "../../lib/displayName";
-import { serviceAreaOptions, styleOptions } from "../../lib/instructorOptions";
+import { styleOptions } from "../../lib/instructorOptions";
 import { supabase } from "../../lib/supabase";
 
 type Instructor = {
   id: string;
   name: string;
-  email: string;
+  country: string | null;
   location: string | null;
   categories: string[] | null;
   bio: string | null;
@@ -32,6 +32,7 @@ function InstructorResults() {
   const searchParams = useSearchParams();
   const [style, setStyle] = useState(searchParams.get("style") || "");
   const [location, setLocation] = useState(searchParams.get("location") || "");
+  const [country,setCountry]=useState(searchParams.get("country") || "");
   const [sortBy, setSortBy] = useState("name");
   const [instructors, setInstructors] = useState<Instructor[]>([]);
   const [loading, setLoading] = useState(true);
@@ -41,7 +42,7 @@ function InstructorResults() {
     async function loadInstructors() {
       const { data, error: requestError } = await supabase
         .from("instructors")
-        .select("*")
+        .select("id,name,country,location,categories,bio,hourly_rate,service_areas,headshot_url,approved")
         .eq("approved", true)
         .order("name", { ascending: true });
 
@@ -63,25 +64,25 @@ function InstructorResults() {
         ? hasMatch(instructor.categories, style)
         : true;
       const locationMatches = location
-        ? includesText(instructor.location, location) ||
-          hasMatch(instructor.service_areas, location)
+        ? [instructor.location,instructor.country,...(instructor.service_areas || [])].some(area=>location.split(",").every(part=>includesText(area,part.trim())))
         : true;
 
-      return styleMatches && locationMatches;
+      return styleMatches && locationMatches && (!country || instructor.country === country || (instructor.service_areas || []).some(area=>area.endsWith(", "+country)));
     });
 
     return [...filtered].sort((left, right) => {
-      if (sortBy === "rate") {
+      if (sortBy === "rate" && country && ["Australia","New Zealand"].includes(country)) {
         return (left.hourly_rate || 0) - (right.hourly_rate || 0);
       }
 
       return left.name.localeCompare(right.name);
     });
-  }, [instructors, location, sortBy, style]);
+  }, [instructors, location, sortBy, style, country]);
 
   function clearFilters() {
     setStyle("");
     setLocation("");
+    setCountry("");
   }
 
   return (
@@ -102,21 +103,10 @@ function InstructorResults() {
           ))}
         </select>
 
-        <input
-          list="directory-service-areas"
-          placeholder="Location"
-          value={location}
-          onChange={(event) => setLocation(event.target.value)}
-        />
-        <datalist id="directory-service-areas">
-          {serviceAreaOptions.map((suburb) => (
-            <option key={suburb} value={suburb} />
-          ))}
-        </datalist>
+        <input aria-label="City or region" placeholder="City, region or suburb" value={location} onChange={event=>setLocation(event.target.value)}/> 
+        <select aria-label="Country" value={country} onChange={event=>setCountry(event.target.value)}><option value="">All countries</option>{Array.from(new Set(instructors.flatMap(i=>[i.country,...(i.service_areas||[]).filter(a=>a.split(",").length>=3).map(a=>a.split(",").pop()?.trim())]).filter((x):x is string=>Boolean(x)))).sort().map(x=><option key={x} value={x}>{x}</option>)}</select>
 
-        <button type="button" onClick={() => undefined}>
-          →
-        </button>
+
       </section>
 
       <section className="directoryLayout">
@@ -134,17 +124,10 @@ function InstructorResults() {
           </label>
 
           <button className="btn fullButton" type="button" onClick={clearFilters}>
-            Filter
+            Clear filters
           </button>
 
-          <div className="mapPanel">
-            <span>Sunshine Coast</span>
-            <span>Brisbane</span>
-            <span>Gold Coast</span>
-            <div className="mapPin pinOne" />
-            <div className="mapPin pinTwo" />
-            <div className="mapPin pinThree" />
-          </div>
+
         </aside>
 
         <section className="directoryResults">
@@ -158,7 +141,7 @@ function InstructorResults() {
               Sort by
               <select value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
                 <option value="name">Name</option>
-                <option value="rate">Rate</option>
+                {["Australia","New Zealand"].includes(country) && <option value="rate">Rate</option>}
               </select>
             </label>
           </div>
@@ -192,7 +175,7 @@ function InstructorResults() {
                   {instructor.location || "Location available on request"}
                 </p>
                 <p>{instructor.categories?.join(", ") || "Instructor"}</p>
-                {instructor.hourly_rate && <strong>From ${instructor.hourly_rate}/hr</strong>}
+                {instructor.hourly_rate && ["Australia","New Zealand"].includes(instructor.country || "") ? <strong>From {instructor.country === "New Zealand" ? "NZD" : "AUD"} {instructor.hourly_rate}/hr</strong> : null}
               </a>
             ))}
           </div>
