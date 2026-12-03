@@ -1039,5 +1039,25 @@ document.getElementById('year').textContent =
 const requestedService = new URLSearchParams(location.search).get('service'); if(requestedService) openEnquiry(requestedService.slice(0,100));
 </script>
 
+<script>
+(function(){
+  // Display hint only; account pages validate the actual Supabase session.
+  function syncAccountLink(){
+    var link=document.querySelector('header nav a[href="/login"],header nav a[data-account-link]');
+    if(!link)return;
+    link.setAttribute('data-account-link','');
+    var signedIn=false;
+    try {
+      var session=JSON.parse(localStorage.getItem('sb-jkcaztitipupnljqqmli-auth-token')||'null');
+      signedIn=!!(session && session.access_token && session.refresh_token);
+    } catch(e){}
+    link.textContent=signedIn?'My account':'Sign in';
+    link.href='/login';
+  }
+  syncAccountLink();
+  window.addEventListener('pageshow',syncAccountLink);
+  window.addEventListener('storage',syncAccountLink);
+})();
+</script>
 </body>
 </html>
