@@ -582,7 +582,7 @@ dialog::backdrop {
 }
 
 </style>
-</head>
+<style>#searchForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:850px;gap:12px}#searchForm .field{min-width:0}#searchForm button{grid-column:1/-1;justify-self:stretch}#searchForm select{width:100%}@media(max-width:600px){#searchForm{grid-template-columns:1fr}}</style></head>
 
 <body>
 
@@ -628,40 +628,7 @@ dialog::backdrop {
 
         </div>
 
-        <form class="search-box" id="searchForm">
-
-            <div class="field">
-                <label for="activity">
-                    WHAT ARE YOU LOOKING FOR?
-                </label>
-
-                <select id="activity" required><optgroup label="Transport"><option>Bus</option><option>Truck</option><option>Flight</option><option>Car</option></optgroup>
-                    <option value="">Choose an activity</option>
-                    <option>Dance</option>
-                    <option>Yoga & Pilates</option>
-                    <option>Fitness</option>
-                    <option>Music</option>
-                    <option>Acting & Performing Arts</option>
-                    <option>Group Experiences</option>
-                    <option>Sports & Swimming</option><option>Education & Tutoring</option><option>Creative Arts</option><option>Other</option>
-                </select>
-            </div>
-
-            <div class="field">
-                <label for="location">YOUR LOCATION</label>
-                <input
-                    id="location"
-                    type="text"
-                    placeholder="Enter your suburb or city"
-                    required
-                >
-            </div>
-
-            <button type="submit" class="button">
-                Find an instructor →
-            </button>
-
-        </form>
+        <form class="search-box" id="searchForm"><div class="field"><label for="journey">I'M LOOKING FOR</label><select id="journey" required><option value="">Choose lessons or experiences</option><option>Lessons</option><option>Experiences</option></select></div><div class="field"><label for="category">CATEGORY</label><select id="category" required disabled><option value="">Choose a category</option></select></div><div class="field"><label for="activity">ACTIVITY</label><select id="activity" disabled><option value="">All activities</option></select></div><div class="field"><label for="location">YOUR LOCATION</label><input id="location" placeholder="Enter suburb or city" required></div><button type="submit" class="button">Find an instructor →</button></form>
 
         <div class="trust-row">
             <span>✓ Personalised requests</span>
@@ -968,13 +935,14 @@ const confirmation = document.getElementById('confirmation');
 
 function openEnquiry(service, location = '') { window.location.href = '/instructors?' + new URLSearchParams({style:service,location}).toString(); }
 
+const searchTaxonomy={"Lessons":{"Dance":["Ballet","Hip hop","Jazz","Contemporary"],"Music & Singing":["Piano","Guitar","Singing","Drums"],"Yoga & Pilates":["Yoga","Mat Pilates","Reformer Pilates","Mobility"],"Fitness":["Personal training","Strength training","Boxing","Martial arts"],"Sports & Swimming":["Swimming","Tennis","Golf","Basketball"],"Education & Tutoring":["Maths","English","Science","Languages"],"Performing Arts":["Acting","Musical theatre","Audition preparation","Voice coaching"],"Creative Arts":["Painting","Drawing","Photography","Pottery"],"Transport":["Bus","Truck","Flight","Car"]},"Experiences":{"Parties & Celebrations":["Hens parties","Birthdays","Wedding dance","Children's parties"],"Corporate & Team Building":["Team challenges","Workplace wellness","Communication","Conference activities"],"Creative Workshops":["Painting","Pottery","Floristry","Photography"],"Wellness Experiences":["Yoga retreats","Meditation","Breathwork","Pilates"],"Food & Drink Experiences":["Cooking","Baking","Cocktail making","Chocolate workshops"],"Schools & Studios":["Relief instructors","Guest teachers","School workshops","Choreography"],"Community Events":["Festivals","Holiday activities","Community programmes","Public workshops"],"Masterclasses":["Advanced technique","Specialist training","Professional development","Intensive workshops"]}};const journeySelect=document.getElementById('journey'),categorySelect=document.getElementById('category'),activitySelect=document.getElementById('activity');function fillSelect(el,placeholder,values){el.replaceChildren(new Option(placeholder,''),...values.map(v=>new Option(v,v)));el.disabled=!values.length;}journeySelect.addEventListener('change',()=>{fillSelect(categorySelect,'Choose a category',Object.keys(searchTaxonomy[journeySelect.value]||{}));fillSelect(activitySelect,'All activities',[]);});categorySelect.addEventListener('change',()=>fillSelect(activitySelect,'All activities',searchTaxonomy[journeySelect.value]?.[categorySelect.value]||[]));
 document.getElementById('searchForm')
     .addEventListener('submit', function(event) {
 
         event.preventDefault();
 
         openEnquiry(
-            document.getElementById('activity').value,
+            document.getElementById('activity').value || categorySelect.value,
             document.getElementById('location').value
         );
     });
