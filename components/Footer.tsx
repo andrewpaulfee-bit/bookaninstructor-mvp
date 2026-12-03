@@ -40,11 +40,13 @@ export default function Footer() {
   return (
     <footer className="siteFooter">
       <div className="footerBrand">
-        <img src="/logo-mark.png" alt="BookAnInstructor" />
+        <Link href="/" className="footerWordmark">bookan<span>instructor.</span></Link>
       </div>
 
       <div className="footerColumn">
         <h2>Instructors</h2>
+        <Link href="/site-preview/lessons.html">Lessons</Link>
+        <Link href="/site-preview/experiences.html">Experiences</Link>
         <Link href="/instructors">Search Instructors</Link>
         <Link href="/jobs">Instructor Jobs</Link>
         <Link href="/instructor-signup">Set up Instructor Profile</Link>
