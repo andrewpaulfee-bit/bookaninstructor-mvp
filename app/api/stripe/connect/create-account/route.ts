@@ -67,7 +67,8 @@ export async function POST(request: Request) {
     return NextResponse.json({ accountId: instructorRow.stripe_connect_account_id });
   }
 
-  const country = instructorRow.country === "New Zealand" ? "NZ" : "AU";
+  const country = instructorRow.country === "New Zealand" ? "NZ" : instructorRow.country === "Australia" ? "AU" : null;
+  if (!country) return NextResponse.json({error:"Payout setup is currently available for Australia and New Zealand only. International payout eligibility is being reviewed."},{status:400});
   const params = new URLSearchParams();
   params.set("type", "express");
   params.set("country", country);
