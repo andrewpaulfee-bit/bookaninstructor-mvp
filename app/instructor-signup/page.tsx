@@ -6,7 +6,6 @@ import AuthGate from "../../components/AuthGate";
 import Nav from "../../components/Nav";
 import {
   australianSuburbs,
-  serviceAreaOptions,
   styleOptions,
 } from "../../lib/instructorOptions";
 import { errorMessage } from "../../lib/profile";
@@ -46,6 +45,40 @@ export default function InstructorSignup() {
   const [customCategory, setCustomCategory] = useState("");
   const [customCategories, setCustomCategories] = useState<string[]>([]);
   const [selectedServiceAreas, setSelectedServiceAreas] = useState<string[]>([]);
+  const [geoCountries,setGeoCountries] = useState<string[]>([]);
+  const [areaCountry,setAreaCountry] = useState("Australia");
+  const [areaState,setAreaState] = useState("");
+  const [areaCity,setAreaCity] = useState("");
+  const [areaSuburb,setAreaSuburb] = useState("");
+  const [states,setStates] = useState<string[]>([]);
+  const [cities,setCities] = useState<string[]>([]);
+  const [geoNotice,setGeoNotice] = useState("");
+  useEffect(() => {
+    let active=true;
+    fetch("https://countriesnow.space/api/v0.1/countries/iso").then(r=>r.json()).then(r=>{
+      if(!Array.isArray(r.data)) throw Error("Unavailable");
+      if(active) setGeoCountries(r.data.map((x:{name:string})=>x.name).sort());
+    }).catch(()=>{if(active)setGeoNotice("Location suggestions unavailable. You can enter locations manually.");});
+    return ()=>{active=false;};
+  },[]);
+  useEffect(()=>{
+    let active=true;
+    setStates([]);
+    if(areaCountry.trim()) fetch("https://countriesnow.space/api/v0.1/countries/states/q?country="+encodeURIComponent(areaCountry)).then(r=>r.json()).then(r=>{
+      if(!Array.isArray(r.data?.states)) throw Error("Unavailable");
+      if(active)setStates(r.data.states.map((x:{name:string})=>x.name).sort());
+    }).catch(()=>{if(active)setGeoNotice("State suggestions unavailable. Enter your region manually.");});
+    return ()=>{active=false;};
+  },[areaCountry]);
+  useEffect(()=>{
+    let active=true;
+    setCities([]);
+    if(areaCountry.trim()&&areaState.trim()) fetch("https://countriesnow.space/api/v0.1/countries/state/cities/q?country="+encodeURIComponent(areaCountry)+"&state="+encodeURIComponent(areaState)).then(r=>r.json()).then(r=>{
+      if(!Array.isArray(r.data)) throw Error("Unavailable");
+      if(active)setCities(r.data.sort());
+    }).catch(()=>{if(active)setGeoNotice("City suggestions unavailable. Enter your city manually.");});
+    return ()=>{active=false;};
+  },[areaCountry,areaState]);
   const [headshot, setHeadshot] = useState<File | null>(null);
   const [profileVideo, setProfileVideo] = useState<File | null>(null);
   const [headshotPreview, setHeadshotPreview] = useState("");
@@ -101,10 +134,11 @@ export default function InstructorSignup() {
     );
   }
 
-  function toggleAllServiceAreas() {
-    setSelectedServiceAreas(
-      selectedServiceAreas.length === serviceAreaOptions.length ? [] : serviceAreaOptions
-    );
+  function addServiceArea() {
+    if(!areaCountry.trim() || !areaCity.trim()) return;
+    const area=[areaSuburb,areaCity,areaState,areaCountry].map(x=>x.trim()).filter(Boolean).join(", ");
+    setSelectedServiceAreas(current=>current.includes(area)?current:[...current,area]);
+    setAreaSuburb("");
   }
 
   function addCustomCategory() {
@@ -486,10 +520,10 @@ export default function InstructorSignup() {
           <label>
             Location
             <input
-              list="australian-suburbs"
+              list={form.country === "Australia" ? "australian-suburbs" : undefined}
               value={form.location}
               onChange={(event) => updateField("location", event.target.value)}
-              placeholder="Start typing a suburb"
+              placeholder="Enter your city or suburb"
             />
             <datalist id="australian-suburbs">
               {australianSuburbs.map((suburb) => (
@@ -504,9 +538,7 @@ export default function InstructorSignup() {
               value={form.country}
               onChange={(event) => updateField("country", event.target.value)}
             >
-              <option value="Australia">Australia</option>
-              <option value="New Zealand">New Zealand</option>
-              <option value="Other">Other</option>
+              {Array.from(new Set(["Australia","New Zealand",...geoCountries,form.country])).sort().map(country=><option key={country} value={country}>{country}</option>)}
             </select>
           </label>
         </div>
@@ -568,25 +600,16 @@ export default function InstructorSignup() {
 
         <fieldset>
           <legend>Service areas</legend>
-          <button className="secondaryButton" type="button" onClick={toggleAllServiceAreas}>
-            {selectedServiceAreas.length === serviceAreaOptions.length
-              ? "Clear all areas"
-              : "Select all areas"}
-          </button>
-          <div className="checkboxGrid serviceAreaGrid">
-            {serviceAreaOptions.map((suburb) => (
-              <label className="checkboxOption" key={suburb}>
-                <input
-                  checked={selectedServiceAreas.includes(suburb)}
-                  type="checkbox"
-                  onChange={() =>
-                    toggleValue(suburb, selectedServiceAreas, setSelectedServiceAreas)
-                  }
-                />
-                {suburb}
-              </label>
-            ))}
+          <p className="helperText">Add each city or suburb where you teach. Choose a suggestion or enter your own location.</p>
+          <div className="fieldGrid">
+            <label>Country<input list="global-countries" value={areaCountry} onChange={e=>{setAreaCountry(e.target.value);setAreaState("");setAreaCity("");setAreaSuburb("");}}/><datalist id="global-countries">{geoCountries.map(x=><option key={x} value={x}/>)}</datalist></label>
+            <label>State / Province / Region<input list="global-states" value={areaState} onChange={e=>{setAreaState(e.target.value);setAreaCity("");setAreaSuburb("");}} placeholder="Select or enter region"/><datalist id="global-states">{states.map(x=><option key={x} value={x}/>)}</datalist></label>
+            <label>City<input list="global-cities" value={areaCity} onChange={e=>{setAreaCity(e.target.value);setAreaSuburb("");}} placeholder="Select or enter city"/><datalist id="global-cities">{cities.map(x=><option key={x} value={x}/>)}</datalist></label>
+            <label>Suburb (optional)<input value={areaSuburb} onChange={e=>setAreaSuburb(e.target.value)} placeholder="Leave blank for entire city"/></label>
           </div>
+          {geoNotice && <p className="helperText" role="status">{geoNotice}</p>}
+          <div className="buttonRow"><button className="secondaryButton" type="button" disabled={!areaCountry.trim()||!areaCity.trim()} onClick={addServiceArea}>+ Add service area</button><button className="secondaryButton" type="button" onClick={()=>setSelectedServiceAreas(a=>a.includes("Online — worldwide")?a:[...a,"Online — worldwide"])}>+ Online — worldwide</button></div>
+          {selectedServiceAreas.map(area=><div className="buttonRow" key={area}><span>{area}</span><button className="secondaryButton" type="button" onClick={()=>setSelectedServiceAreas(a=>a.filter(x=>x!==area))} aria-label={"Remove "+area}>Remove</button></div>)}
         </fieldset>
 
         <label>
