@@ -45,11 +45,13 @@ type SelectedInstructor = {
 function PostJobForm() {
   const searchParams = useSearchParams();
   const selectedInstructorId = searchParams.get("instructor");
+  const requestedService = (searchParams.get("service") || "").slice(0,100);
+  const requestedJourney = searchParams.get("journey");
   const [form, setForm] = useState({
-    title: "",
+    title: requestedService ? `${requestedJourney === "experiences" ? "Experience" : "Lesson"}: ${requestedService}` : "",
     budget: "",
     total_hours: "",
-    location: "",
+    location: (searchParams.get("location") || "").slice(0,100),
     class_frequency: "",
     repeat_start_date: "",
     repeat_end_date: "",
@@ -67,10 +69,10 @@ function PostJobForm() {
     terms_accepted: false,
   });
   const [styleLevels, setStyleLevels] = useState<StyleLevel[]>([
-    { style: "", class_level: "" },
+    { style: requestedService, class_level: "" },
   ]);
   const [customCategory, setCustomCategory] = useState("");
-  const [customCategories, setCustomCategories] = useState<string[]>([]);
+  const [customCategories, setCustomCategories] = useState<string[]>(requestedService && !styleOptions.includes(requestedService) ? [requestedService] : []);
   const [images, setImages] = useState<File[]>([]);
   const [selectedInstructor, setSelectedInstructor] = useState<SelectedInstructor | null>(null);
   const [profileLoaded, setProfileLoaded] = useState(false);
